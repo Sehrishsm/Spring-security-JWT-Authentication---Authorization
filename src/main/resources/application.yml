@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: Spring-security-JWT-Authentication--Authorization
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring_jwt
+    username: root
+    password: 12345  # Set empty string explicitly if no password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Change to "update" in production
+    show-sql: true
+    properties:
+      hibernate:
+        '[format_sql]': true
+    database: mysql
+    # database-platform: org.hibernate.dialect.MySQLDialect  # Optional with Hibernate 6+
+
+application:
+  security:
+    jwt:
+      secret-key: dGVzdGtleWZvcmp3dC1zaWduaW5nLXNob3VsZGJlLWJhc2U2NA==
+      access-token-expiration: 86400000
+      refresh-token-expiration: 604800000

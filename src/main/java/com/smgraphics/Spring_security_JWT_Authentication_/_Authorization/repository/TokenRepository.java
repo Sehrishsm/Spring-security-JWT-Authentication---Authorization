@@ -1,0 +1,22 @@
+package com.smgraphics.Spring_security_JWT_Authentication_._Authorization.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.smgraphics.Spring_security_JWT_Authentication_._Authorization.model.AuthToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+public interface TokenRepository extends JpaRepository<AuthToken, Integer> {
+
+
+    @Query("""
+select t from Token t inner join User u on t.user.id = u.id
+where t.user.id = :userId and t.loggedOut = false
+""")
+    List<AuthToken> findAllAccessTokensByUser(Integer userId);
+
+    Optional<AuthToken> findByAccessToken(String token);
+
+    Optional<AuthToken> findByRefreshToken(String token);
+}
